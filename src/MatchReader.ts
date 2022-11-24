@@ -1,12 +1,18 @@
 import { dateStringToDate } from './Utils';
 import { MatchResult } from "./MatchResult";
-import{MatchData} from './MatchData'
+import { MatchData } from './MatchData';
+import { CsvFileReader } from './CsvFileReader';
+
 interface DataReader {
     read(): void;
     data: string[][];
 }
 
 export class MatchReader {
+    static fromCsv(fileName: string):MatchReader {
+        return new MatchReader(new CsvFileReader(fileName));
+    }
+
     constructor(public reader: DataReader) { }
 
     matches: MatchData[] = [];
